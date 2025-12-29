@@ -1,17 +1,14 @@
 %{
 #include "compiler.h"
-#include "ast.h"
-#include "symbol.h"
-#include "quads.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 extern int yylex();
 extern int yyparse();
 extern FILE* yyin;
 extern char* yytext;
 extern int yylineno;
-extern int error_count;
 
 ASTNode* program_node = NULL;
 int error_count = 0;

@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+#include "ast.h"  // 包含 ast.h
+#include "symbol.h"  // 包含 symbol.h
+#include "quads.h"  // 包含 quads.h
 
 // 全局变量声明
 extern int yylineno;
@@ -16,7 +19,7 @@ extern void yyerror(const char* s);
 
 // 符号表管理
 void init_symbol_table();
-int add_symbol(const char* name, int type);
+int add_symbol(const char* name, DataType type);
 int lookup_symbol(const char* name);
 void print_symbol_table();
 

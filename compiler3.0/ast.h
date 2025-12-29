@@ -1,6 +1,13 @@
 #ifndef AST_H
 #define AST_H
 
+// 首先定义 DataType 枚举，其他文件需要它
+typedef enum {
+    TYPE_INT,
+    TYPE_BOOL,
+    TYPE_VOID
+} DataType;
+
 typedef enum {
     NODE_PROGRAM,
     NODE_DECL,
@@ -17,16 +24,10 @@ typedef enum {
     NODE_COMPOUND
 } NodeType;
 
-typedef enum {
-    TYPE_INT,
-    TYPE_BOOL,
-    TYPE_VOID
-} DataType;
-
 typedef struct ASTNode {
     NodeType type;
     DataType data_type;
-    
+
     // 对于变量和整数
     const char* name;
     int int_value;
@@ -47,7 +48,7 @@ typedef struct ASTNode {
     struct ASTNode* next;
 } ASTNode;
 
-// AST创建函数
+// AST创建函数声明
 ASTNode* create_program_node(ASTNode* declarations, ASTNode* statements);
 ASTNode* create_decl_node(const char* name, DataType type);
 ASTNode* create_assign_node(const char* name, ASTNode* expr);
