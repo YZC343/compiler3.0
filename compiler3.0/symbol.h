@@ -1,30 +1,31 @@
 #ifndef SYMBOL_H
 #define SYMBOL_H
 
-#include "ast.h"  // 包含 ast.h 以获取 DataType 定义
+#include "types.h"
 
 #define MAX_SYMBOLS 1000
 
-typedef struct Symbol {
+// 符号结构定义
+struct Symbol {
     char* name;
     DataType type;
     int scope;
     int initialized;
     int used;
-    int address;  // 内存地址或临时变量编号
-} Symbol;
+    int address;
+};
 
-typedef struct SymbolTable {
+// 符号表结构定义
+struct SymbolTable {
     Symbol symbols[MAX_SYMBOLS];
     int count;
     int scope_level;
-} SymbolTable;
+};
 
-void init_symbol_table();
+// 函数声明
+void init_symbol_table(void);
 int add_symbol(const char* name, DataType type);
 int lookup_symbol(const char* name);
-void enter_scope();
-void exit_scope();
-void print_symbol_table();
+void print_symbol_table(void);
 
 #endif

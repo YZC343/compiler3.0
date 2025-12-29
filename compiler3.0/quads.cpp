@@ -3,11 +3,11 @@
 #include <cstdlib>
 #include <cstring>
 #include <cctype>
-#include <cstdio>  // 添加这行以使用 sprintf
+#include <cstdio>
 
-// 使用compiler.cpp中的全局四元式列表
-extern QuadList quad_list;
-extern int temp_counter;
+// 定义全局变量
+QuadList quad_list;  // 这里定义
+int temp_counter = 0;  // 这里定义
 
 void gen_quad(const char* op, const char* arg1, const char* arg2, const char* result) {
     if (quad_list.count >= MAX_QUADS) {
@@ -26,12 +26,6 @@ void gen_quad(const char* op, const char* arg1, const char* arg2, const char* re
     quad_list.count++;
 }
 
-void gen_quad_from_node(ASTNode* node) {
-    // 简化实现，暂时不实现
-    if (!node) return;
-    // 可以根据节点类型生成不同的四元式
-}
-
 void print_quads() {
     std::cout << "No.\tOp\tArg1\tArg2\tResult" << std::endl;
     std::cout << "-----------------------------------------" << std::endl;
@@ -48,7 +42,9 @@ void print_quads() {
 
 const char* new_temp() {
     char* temp = (char*)malloc(10);
-    sprintf(temp, "t%d", temp_counter++);
+    if (temp) {
+        sprintf(temp, "t%d", temp_counter++);
+    }
     return temp;
 }
 
@@ -80,7 +76,9 @@ void optimize_quads() {
 
             q->op = strdup("=");
             q->arg1 = (char*)malloc(20);
-            sprintf(q->arg1, "%d", result);
+            if (q->arg1) {
+                sprintf(q->arg1, "%d", result);
+            }
             q->arg2 = strdup("");
         }
     }

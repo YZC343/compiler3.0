@@ -1,32 +1,31 @@
 #ifndef QUADS_H
 #define QUADS_H
 
-#include "ast.h"  // 包含 ast.h 以获取 ASTNode 定义
+#include "types.h"
 
 #define MAX_QUADS 1000
 
-typedef struct Quad {
+// 四元式结构定义
+struct Quad {
     char* op;
     char* arg1;
     char* arg2;
     char* result;
-    int block;  // 基本块编号
-    int line;   // 源代码行号
-} Quad;
+    int block;
+    int line;
+};
 
-typedef struct QuadList {
+// 四元式列表结构定义
+struct QuadList {
     Quad quads[MAX_QUADS];
     int count;
-} QuadList;
+};
 
-// 四元式生成函数
+// 函数声明
 void gen_quad(const char* op, const char* arg1, const char* arg2, const char* result);
-void gen_quad_from_node(ASTNode* node);
-void print_quads();
-void optimize_quads();
-
-// 临时变量管理
-const char* new_temp();
-void reset_temp();
+void print_quads(void);
+void optimize_quads(void);
+const char* new_temp(void);
+void reset_temp(void);
 
 #endif

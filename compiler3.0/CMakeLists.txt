@@ -3,4 +3,4 @@ project(compiler3_0)
 
 set(CMAKE_CXX_STANDARD 11)
 
-add_executable(compiler3_0 compiler.cpp)
+add_executable(compiler3_0 main.cpp)

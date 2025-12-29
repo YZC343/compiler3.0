@@ -1,17 +1,21 @@
 %{
-#include "compiler.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-extern int yylex();
-extern int yyparse();
-extern FILE* yyin;
-extern char* yytext;
-extern int yylineno;
+// 包含必要的头文件
+#include "global.h"  // 定义 ASTNode, DataType 等
+#include "ast.h"     // 声明 AST 创建函数
 
+// 声明外部变量
+extern int yylineno;
+extern char* yytext;
+extern FILE* yyin;
+extern int error_count;
+extern int yylex(void);
+
+// 全局 AST 根节点
 ASTNode* program_node = NULL;
-int error_count = 0;
 
 void yyerror(const char* s) {
     fprintf(stderr, "Syntax error at line %d: %s\n", yylineno, s);
@@ -19,12 +23,14 @@ void yyerror(const char* s) {
 }
 %}
 
+// 定义 yylval 的联合类型
 %union {
     int int_val;
     char* str_val;
     ASTNode* node;
 }
 
+// 定义 token
 %token <int_val> INTEGER
 %token <str_val> IDENTIFIER
 %token INT IF ELSE WHILE FOR INPUT OUTPUT
@@ -32,11 +38,13 @@ void yyerror(const char* s) {
 %token PLUS MINUS TIMES DIVIDE MOD POWER
 %token LPAREN RPAREN LBRACE RBRACE SEMICOLON
 
+// 定义非终结符的类型
 %type <node> program declarations declaration statement_list statement
 %type <node> expression bool_expr comparison_expr arithmetic_expr term factor
 %type <node> if_stmt while_stmt for_stmt input_stmt output_stmt
 %type <node> compound_stmt
 
+// 运算符优先级
 %right ASSIGN
 %left OR
 %left AND
@@ -48,15 +56,15 @@ void yyerror(const char* s) {
 %nonassoc LOWER_THAN_ELSE
 %nonassoc ELSE
 
-%expect 1
+%expect 1  // 预期有1个移进/归约冲突
 
 %%
 
+// 语法规则部分
 program
     : declarations statement_list
     {
         program_node = create_program_node($1, $2);
-        $$ = program_node;
         printf("Parsing completed successfully.\n");
     }
     ;
@@ -75,8 +83,7 @@ declarations
 declaration
     : INT IDENTIFIER SEMICOLON
     {
-        $$ = create_decl_node($2, TYPE_INT);   // 使用$2，即标识符的名称
-        add_symbol($2, TYPE_INT);
+        $$ = create_decl_node($2, TYPE_INT);
     }
     ;
 
@@ -93,37 +100,13 @@ statement_list
 
 statement
     : compound_stmt
-    {
-        $$ = $1;
-    }
     | if_stmt
-    {
-        $$ = $1;
-    }
     | while_stmt
-    {
-        $$ = $1;
-    }
     | for_stmt
-    {
-        $$ = $1;
-    }
     | input_stmt
-    {
-        $$ = $1;
-    }
     | output_stmt
-    {
-        $$ = $1;
-    }
     | expression SEMICOLON
-    {
-        $$ = $1;
-    }
     | SEMICOLON
-    {
-        $$ = NULL;
-    }
     ;
 
 compound_stmt
@@ -176,9 +159,6 @@ expression
     : IDENTIFIER ASSIGN expression
     {
         $$ = create_assign_node($1, $3);
-        // 简化的四元式生成
-        const char* arg1 = $3->name ? $3->name : "temp";
-        gen_quad("=", arg1, "", $1);
     }
     | bool_expr
     {
@@ -244,12 +224,10 @@ arithmetic_expr
     : arithmetic_expr PLUS term
     {
         $$ = create_binop_node("+", $1, $3);
-        gen_quad("+", "t1", "t2", "t3");
     }
     | arithmetic_expr MINUS term
     {
         $$ = create_binop_node("-", $1, $3);
-        gen_quad("-", "t1", "t2", "t3");
     }
     | term
     {
@@ -261,22 +239,18 @@ term
     : term TIMES factor
     {
         $$ = create_binop_node("*", $1, $3);
-        gen_quad("*", "t1", "t2", "t3");
     }
     | term DIVIDE factor
     {
         $$ = create_binop_node("/", $1, $3);
-        gen_quad("/", "t1", "t2", "t3");
     }
     | term MOD factor
     {
         $$ = create_binop_node("%", $1, $3);
-        gen_quad("%", "t1", "t2", "t3");
     }
     | term POWER factor
     {
         $$ = create_binop_node("^", $1, $3);
-        gen_quad("^", "t1", "t2", "t3");
     }
     | factor
     {
@@ -296,7 +270,6 @@ factor
     | MINUS factor %prec UMINUS
     {
         $$ = create_unop_node("-", $2);
-        gen_quad("uminus", "temp", "", "t1");
     }
     | LPAREN arithmetic_expr RPAREN
     {
@@ -305,3 +278,5 @@ factor
     ;
 
 %%
+
+// 尾部C代码 - 可以为空

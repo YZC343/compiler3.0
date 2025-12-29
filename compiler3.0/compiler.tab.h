@@ -81,7 +81,7 @@ typedef union YYSTYPE
 {
 
 /* Line 1676 of yacc.c  */
-#line 22 "compiler.y"
+#line 27 "compiler.y"
 
     int int_val;
     char* str_val;
