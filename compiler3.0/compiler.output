@@ -1,0 +1,1366 @@
+State 45 conflicts: 1 shift/reduce
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: declarations statement_list
+
+    2 declarations: declarations declaration
+    3             | /* empty */
+
+    4 declaration: INT IDENTIFIER SEMICOLON
+
+    5 statement_list: statement_list statement
+    6               | /* empty */
+
+    7 statement: compound_stmt
+    8          | if_stmt
+    9          | while_stmt
+   10          | for_stmt
+   11          | input_stmt
+   12          | output_stmt
+   13          | expression SEMICOLON
+   14          | SEMICOLON
+
+   15 compound_stmt: LBRACE statement_list RBRACE
+
+   16 if_stmt: IF LPAREN bool_expr RPAREN statement
+   17        | IF LPAREN bool_expr RPAREN statement ELSE statement
+
+   18 while_stmt: WHILE LPAREN bool_expr RPAREN statement
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON bool_expr SEMICOLON expression RPAREN statement
+
+   20 input_stmt: INPUT LPAREN IDENTIFIER RPAREN SEMICOLON
+
+   21 output_stmt: OUTPUT LPAREN expression RPAREN SEMICOLON
+
+   22 expression: IDENTIFIER ASSIGN expression
+   23           | bool_expr
+
+   24 bool_expr: bool_expr OR bool_expr
+   25          | bool_expr AND bool_expr
+   26          | comparison_expr
+   27          | NOT bool_expr
+   28          | LPAREN bool_expr RPAREN
+
+   29 comparison_expr: arithmetic_expr EQ arithmetic_expr
+   30                | arithmetic_expr NEQ arithmetic_expr
+   31                | arithmetic_expr LT arithmetic_expr
+   32                | arithmetic_expr LE arithmetic_expr
+   33                | arithmetic_expr GT arithmetic_expr
+   34                | arithmetic_expr GE arithmetic_expr
+   35                | arithmetic_expr
+
+   36 arithmetic_expr: arithmetic_expr PLUS term
+   37                | arithmetic_expr MINUS term
+   38                | term
+
+   39 term: term TIMES factor
+   40     | term DIVIDE factor
+   41     | term MOD factor
+   42     | term POWER factor
+   43     | factor
+
+   44 factor: INTEGER
+   45       | IDENTIFIER
+   46       | MINUS factor
+   47       | LPAREN arithmetic_expr RPAREN
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+INTEGER (258) 44
+IDENTIFIER (259) 4 20 22 45
+INT (260) 4
+IF (261) 16 17
+ELSE (262) 17
+WHILE (263) 18
+FOR (264) 19
+INPUT (265) 20
+OUTPUT (266) 21
+ASSIGN (267) 22
+EQ (268) 29
+NEQ (269) 30
+LT (270) 31
+LE (271) 32
+GT (272) 33
+GE (273) 34
+AND (274) 25
+OR (275) 24
+NOT (276) 27
+PLUS (277) 36
+MINUS (278) 37 46
+TIMES (279) 39
+DIVIDE (280) 40
+MOD (281) 41
+POWER (282) 42
+LPAREN (283) 16 17 18 19 20 21 28 47
+RPAREN (284) 16 17 18 19 20 21 28 47
+LBRACE (285) 15
+RBRACE (286) 15
+SEMICOLON (287) 4 13 14 19 20 21
+UMINUS (288)
+LOWER_THAN_ELSE (289)
+
+
+Nonterminals, with rules where they appear
+
+$accept (35)
+    on left: 0
+program (36)
+    on left: 1, on right: 0
+declarations (37)
+    on left: 2 3, on right: 1 2
+declaration (38)
+    on left: 4, on right: 2
+statement_list (39)
+    on left: 5 6, on right: 1 5 15
+statement (40)
+    on left: 7 8 9 10 11 12 13 14, on right: 5 16 17 18 19
+compound_stmt (41)
+    on left: 15, on right: 7
+if_stmt (42)
+    on left: 16 17, on right: 8
+while_stmt (43)
+    on left: 18, on right: 9
+for_stmt (44)
+    on left: 19, on right: 10
+input_stmt (45)
+    on left: 20, on right: 11
+output_stmt (46)
+    on left: 21, on right: 12
+expression (47)
+    on left: 22 23, on right: 13 19 21 22
+bool_expr (48)
+    on left: 24 25 26 27 28, on right: 16 17 18 19 23 24 25 27 28
+comparison_expr (49)
+    on left: 29 30 31 32 33 34 35, on right: 26
+arithmetic_expr (50)
+    on left: 36 37 38, on right: 29 30 31 32 33 34 35 36 37 47
+term (51)
+    on left: 39 40 41 42 43, on right: 36 37 38 39 40 41 42
+factor (52)
+    on left: 44 45 46 47, on right: 39 40 41 42 43 46
+
+
+state 0
+
+    0 $accept: . program $end
+
+    $default  reduce using rule 3 (declarations)
+
+    program       go to state 1
+    declarations  go to state 2
+
+
+state 1
+
+    0 $accept: program . $end
+
+    $end  shift, and go to state 3
+
+
+state 2
+
+    1 program: declarations . statement_list
+    2 declarations: declarations . declaration
+
+    INT  shift, and go to state 4
+
+    $default  reduce using rule 6 (statement_list)
+
+    declaration     go to state 5
+    statement_list  go to state 6
+
+
+state 3
+
+    0 $accept: program $end .
+
+    $default  accept
+
+
+state 4
+
+    4 declaration: INT . IDENTIFIER SEMICOLON
+
+    IDENTIFIER  shift, and go to state 7
+
+
+state 5
+
+    2 declarations: declarations declaration .
+
+    $default  reduce using rule 2 (declarations)
+
+
+state 6
+
+    1 program: declarations statement_list .
+    5 statement_list: statement_list . statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    IF          shift, and go to state 10
+    WHILE       shift, and go to state 11
+    FOR         shift, and go to state 12
+    INPUT       shift, and go to state 13
+    OUTPUT      shift, and go to state 14
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+    LBRACE      shift, and go to state 18
+    SEMICOLON   shift, and go to state 19
+
+    $default  reduce using rule 1 (program)
+
+    statement        go to state 20
+    compound_stmt    go to state 21
+    if_stmt          go to state 22
+    while_stmt       go to state 23
+    for_stmt         go to state 24
+    input_stmt       go to state 25
+    output_stmt      go to state 26
+    expression       go to state 27
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 7
+
+    4 declaration: INT IDENTIFIER . SEMICOLON
+
+    SEMICOLON  shift, and go to state 33
+
+
+state 8
+
+   44 factor: INTEGER .
+
+    $default  reduce using rule 44 (factor)
+
+
+state 9
+
+   22 expression: IDENTIFIER . ASSIGN expression
+   45 factor: IDENTIFIER .
+
+    ASSIGN  shift, and go to state 34
+
+    $default  reduce using rule 45 (factor)
+
+
+state 10
+
+   16 if_stmt: IF . LPAREN bool_expr RPAREN statement
+   17        | IF . LPAREN bool_expr RPAREN statement ELSE statement
+
+    LPAREN  shift, and go to state 35
+
+
+state 11
+
+   18 while_stmt: WHILE . LPAREN bool_expr RPAREN statement
+
+    LPAREN  shift, and go to state 36
+
+
+state 12
+
+   19 for_stmt: FOR . LPAREN expression SEMICOLON bool_expr SEMICOLON expression RPAREN statement
+
+    LPAREN  shift, and go to state 37
+
+
+state 13
+
+   20 input_stmt: INPUT . LPAREN IDENTIFIER RPAREN SEMICOLON
+
+    LPAREN  shift, and go to state 38
+
+
+state 14
+
+   21 output_stmt: OUTPUT . LPAREN expression RPAREN SEMICOLON
+
+    LPAREN  shift, and go to state 39
+
+
+state 15
+
+   27 bool_expr: NOT . bool_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 41
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 16
+
+   46 factor: MINUS . factor
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    factor  go to state 43
+
+
+state 17
+
+   28 bool_expr: LPAREN . bool_expr RPAREN
+   47 factor: LPAREN . arithmetic_expr RPAREN
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 44
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 45
+    term             go to state 31
+    factor           go to state 32
+
+
+state 18
+
+   15 compound_stmt: LBRACE . statement_list RBRACE
+
+    $default  reduce using rule 6 (statement_list)
+
+    statement_list  go to state 46
+
+
+state 19
+
+   14 statement: SEMICOLON .
+
+    $default  reduce using rule 14 (statement)
+
+
+state 20
+
+    5 statement_list: statement_list statement .
+
+    $default  reduce using rule 5 (statement_list)
+
+
+state 21
+
+    7 statement: compound_stmt .
+
+    $default  reduce using rule 7 (statement)
+
+
+state 22
+
+    8 statement: if_stmt .
+
+    $default  reduce using rule 8 (statement)
+
+
+state 23
+
+    9 statement: while_stmt .
+
+    $default  reduce using rule 9 (statement)
+
+
+state 24
+
+   10 statement: for_stmt .
+
+    $default  reduce using rule 10 (statement)
+
+
+state 25
+
+   11 statement: input_stmt .
+
+    $default  reduce using rule 11 (statement)
+
+
+state 26
+
+   12 statement: output_stmt .
+
+    $default  reduce using rule 12 (statement)
+
+
+state 27
+
+   13 statement: expression . SEMICOLON
+
+    SEMICOLON  shift, and go to state 47
+
+
+state 28
+
+   23 expression: bool_expr .
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+
+    AND  shift, and go to state 48
+    OR   shift, and go to state 49
+
+    $default  reduce using rule 23 (expression)
+
+
+state 29
+
+   26 bool_expr: comparison_expr .
+
+    $default  reduce using rule 26 (bool_expr)
+
+
+state 30
+
+   29 comparison_expr: arithmetic_expr . EQ arithmetic_expr
+   30                | arithmetic_expr . NEQ arithmetic_expr
+   31                | arithmetic_expr . LT arithmetic_expr
+   32                | arithmetic_expr . LE arithmetic_expr
+   33                | arithmetic_expr . GT arithmetic_expr
+   34                | arithmetic_expr . GE arithmetic_expr
+   35                | arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    EQ     shift, and go to state 50
+    NEQ    shift, and go to state 51
+    LT     shift, and go to state 52
+    LE     shift, and go to state 53
+    GT     shift, and go to state 54
+    GE     shift, and go to state 55
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 35 (comparison_expr)
+
+
+state 31
+
+   38 arithmetic_expr: term .
+   39 term: term . TIMES factor
+   40     | term . DIVIDE factor
+   41     | term . MOD factor
+   42     | term . POWER factor
+
+    TIMES   shift, and go to state 58
+    DIVIDE  shift, and go to state 59
+    MOD     shift, and go to state 60
+    POWER   shift, and go to state 61
+
+    $default  reduce using rule 38 (arithmetic_expr)
+
+
+state 32
+
+   43 term: factor .
+
+    $default  reduce using rule 43 (term)
+
+
+state 33
+
+    4 declaration: INT IDENTIFIER SEMICOLON .
+
+    $default  reduce using rule 4 (declaration)
+
+
+state 34
+
+   22 expression: IDENTIFIER ASSIGN . expression
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    expression       go to state 62
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 35
+
+   16 if_stmt: IF LPAREN . bool_expr RPAREN statement
+   17        | IF LPAREN . bool_expr RPAREN statement ELSE statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 63
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 36
+
+   18 while_stmt: WHILE LPAREN . bool_expr RPAREN statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 64
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 37
+
+   19 for_stmt: FOR LPAREN . expression SEMICOLON bool_expr SEMICOLON expression RPAREN statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    expression       go to state 65
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 38
+
+   20 input_stmt: INPUT LPAREN . IDENTIFIER RPAREN SEMICOLON
+
+    IDENTIFIER  shift, and go to state 66
+
+
+state 39
+
+   21 output_stmt: OUTPUT LPAREN . expression RPAREN SEMICOLON
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    expression       go to state 67
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 40
+
+   45 factor: IDENTIFIER .
+
+    $default  reduce using rule 45 (factor)
+
+
+state 41
+
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+   27          | NOT bool_expr .
+
+    $default  reduce using rule 27 (bool_expr)
+
+
+state 42
+
+   47 factor: LPAREN . arithmetic_expr RPAREN
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 68
+    term             go to state 31
+    factor           go to state 32
+
+
+state 43
+
+   46 factor: MINUS factor .
+
+    $default  reduce using rule 46 (factor)
+
+
+state 44
+
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+   28          | LPAREN bool_expr . RPAREN
+
+    AND     shift, and go to state 48
+    OR      shift, and go to state 49
+    RPAREN  shift, and go to state 69
+
+
+state 45
+
+   29 comparison_expr: arithmetic_expr . EQ arithmetic_expr
+   30                | arithmetic_expr . NEQ arithmetic_expr
+   31                | arithmetic_expr . LT arithmetic_expr
+   32                | arithmetic_expr . LE arithmetic_expr
+   33                | arithmetic_expr . GT arithmetic_expr
+   34                | arithmetic_expr . GE arithmetic_expr
+   35                | arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+   47 factor: LPAREN arithmetic_expr . RPAREN
+
+    EQ      shift, and go to state 50
+    NEQ     shift, and go to state 51
+    LT      shift, and go to state 52
+    LE      shift, and go to state 53
+    GT      shift, and go to state 54
+    GE      shift, and go to state 55
+    PLUS    shift, and go to state 56
+    MINUS   shift, and go to state 57
+    RPAREN  shift, and go to state 70
+
+    RPAREN    [reduce using rule 35 (comparison_expr)]
+    $default  reduce using rule 35 (comparison_expr)
+
+
+state 46
+
+    5 statement_list: statement_list . statement
+   15 compound_stmt: LBRACE statement_list . RBRACE
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    IF          shift, and go to state 10
+    WHILE       shift, and go to state 11
+    FOR         shift, and go to state 12
+    INPUT       shift, and go to state 13
+    OUTPUT      shift, and go to state 14
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+    LBRACE      shift, and go to state 18
+    RBRACE      shift, and go to state 71
+    SEMICOLON   shift, and go to state 19
+
+    statement        go to state 20
+    compound_stmt    go to state 21
+    if_stmt          go to state 22
+    while_stmt       go to state 23
+    for_stmt         go to state 24
+    input_stmt       go to state 25
+    output_stmt      go to state 26
+    expression       go to state 27
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 47
+
+   13 statement: expression SEMICOLON .
+
+    $default  reduce using rule 13 (statement)
+
+
+state 48
+
+   25 bool_expr: bool_expr AND . bool_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 72
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 49
+
+   24 bool_expr: bool_expr OR . bool_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 73
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 50
+
+   29 comparison_expr: arithmetic_expr EQ . arithmetic_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 74
+    term             go to state 31
+    factor           go to state 32
+
+
+state 51
+
+   30 comparison_expr: arithmetic_expr NEQ . arithmetic_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 75
+    term             go to state 31
+    factor           go to state 32
+
+
+state 52
+
+   31 comparison_expr: arithmetic_expr LT . arithmetic_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 76
+    term             go to state 31
+    factor           go to state 32
+
+
+state 53
+
+   32 comparison_expr: arithmetic_expr LE . arithmetic_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 77
+    term             go to state 31
+    factor           go to state 32
+
+
+state 54
+
+   33 comparison_expr: arithmetic_expr GT . arithmetic_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 78
+    term             go to state 31
+    factor           go to state 32
+
+
+state 55
+
+   34 comparison_expr: arithmetic_expr GE . arithmetic_expr
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    arithmetic_expr  go to state 79
+    term             go to state 31
+    factor           go to state 32
+
+
+state 56
+
+   36 arithmetic_expr: arithmetic_expr PLUS . term
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    term    go to state 80
+    factor  go to state 32
+
+
+state 57
+
+   37 arithmetic_expr: arithmetic_expr MINUS . term
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    term    go to state 81
+    factor  go to state 32
+
+
+state 58
+
+   39 term: term TIMES . factor
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    factor  go to state 82
+
+
+state 59
+
+   40 term: term DIVIDE . factor
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    factor  go to state 83
+
+
+state 60
+
+   41 term: term MOD . factor
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    factor  go to state 84
+
+
+state 61
+
+   42 term: term POWER . factor
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 42
+
+    factor  go to state 85
+
+
+state 62
+
+   22 expression: IDENTIFIER ASSIGN expression .
+
+    $default  reduce using rule 22 (expression)
+
+
+state 63
+
+   16 if_stmt: IF LPAREN bool_expr . RPAREN statement
+   17        | IF LPAREN bool_expr . RPAREN statement ELSE statement
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+
+    AND     shift, and go to state 48
+    OR      shift, and go to state 49
+    RPAREN  shift, and go to state 86
+
+
+state 64
+
+   18 while_stmt: WHILE LPAREN bool_expr . RPAREN statement
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+
+    AND     shift, and go to state 48
+    OR      shift, and go to state 49
+    RPAREN  shift, and go to state 87
+
+
+state 65
+
+   19 for_stmt: FOR LPAREN expression . SEMICOLON bool_expr SEMICOLON expression RPAREN statement
+
+    SEMICOLON  shift, and go to state 88
+
+
+state 66
+
+   20 input_stmt: INPUT LPAREN IDENTIFIER . RPAREN SEMICOLON
+
+    RPAREN  shift, and go to state 89
+
+
+state 67
+
+   21 output_stmt: OUTPUT LPAREN expression . RPAREN SEMICOLON
+
+    RPAREN  shift, and go to state 90
+
+
+state 68
+
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+   47 factor: LPAREN arithmetic_expr . RPAREN
+
+    PLUS    shift, and go to state 56
+    MINUS   shift, and go to state 57
+    RPAREN  shift, and go to state 70
+
+
+state 69
+
+   28 bool_expr: LPAREN bool_expr RPAREN .
+
+    $default  reduce using rule 28 (bool_expr)
+
+
+state 70
+
+   47 factor: LPAREN arithmetic_expr RPAREN .
+
+    $default  reduce using rule 47 (factor)
+
+
+state 71
+
+   15 compound_stmt: LBRACE statement_list RBRACE .
+
+    $default  reduce using rule 15 (compound_stmt)
+
+
+state 72
+
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+   25          | bool_expr AND bool_expr .
+
+    $default  reduce using rule 25 (bool_expr)
+
+
+state 73
+
+   24 bool_expr: bool_expr . OR bool_expr
+   24          | bool_expr OR bool_expr .
+   25          | bool_expr . AND bool_expr
+
+    AND  shift, and go to state 48
+
+    $default  reduce using rule 24 (bool_expr)
+
+
+state 74
+
+   29 comparison_expr: arithmetic_expr EQ arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 29 (comparison_expr)
+
+
+state 75
+
+   30 comparison_expr: arithmetic_expr NEQ arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 30 (comparison_expr)
+
+
+state 76
+
+   31 comparison_expr: arithmetic_expr LT arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 31 (comparison_expr)
+
+
+state 77
+
+   32 comparison_expr: arithmetic_expr LE arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 32 (comparison_expr)
+
+
+state 78
+
+   33 comparison_expr: arithmetic_expr GT arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 33 (comparison_expr)
+
+
+state 79
+
+   34 comparison_expr: arithmetic_expr GE arithmetic_expr .
+   36 arithmetic_expr: arithmetic_expr . PLUS term
+   37                | arithmetic_expr . MINUS term
+
+    PLUS   shift, and go to state 56
+    MINUS  shift, and go to state 57
+
+    $default  reduce using rule 34 (comparison_expr)
+
+
+state 80
+
+   36 arithmetic_expr: arithmetic_expr PLUS term .
+   39 term: term . TIMES factor
+   40     | term . DIVIDE factor
+   41     | term . MOD factor
+   42     | term . POWER factor
+
+    TIMES   shift, and go to state 58
+    DIVIDE  shift, and go to state 59
+    MOD     shift, and go to state 60
+    POWER   shift, and go to state 61
+
+    $default  reduce using rule 36 (arithmetic_expr)
+
+
+state 81
+
+   37 arithmetic_expr: arithmetic_expr MINUS term .
+   39 term: term . TIMES factor
+   40     | term . DIVIDE factor
+   41     | term . MOD factor
+   42     | term . POWER factor
+
+    TIMES   shift, and go to state 58
+    DIVIDE  shift, and go to state 59
+    MOD     shift, and go to state 60
+    POWER   shift, and go to state 61
+
+    $default  reduce using rule 37 (arithmetic_expr)
+
+
+state 82
+
+   39 term: term TIMES factor .
+
+    $default  reduce using rule 39 (term)
+
+
+state 83
+
+   40 term: term DIVIDE factor .
+
+    $default  reduce using rule 40 (term)
+
+
+state 84
+
+   41 term: term MOD factor .
+
+    $default  reduce using rule 41 (term)
+
+
+state 85
+
+   42 term: term POWER factor .
+
+    $default  reduce using rule 42 (term)
+
+
+state 86
+
+   16 if_stmt: IF LPAREN bool_expr RPAREN . statement
+   17        | IF LPAREN bool_expr RPAREN . statement ELSE statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    IF          shift, and go to state 10
+    WHILE       shift, and go to state 11
+    FOR         shift, and go to state 12
+    INPUT       shift, and go to state 13
+    OUTPUT      shift, and go to state 14
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+    LBRACE      shift, and go to state 18
+    SEMICOLON   shift, and go to state 19
+
+    statement        go to state 91
+    compound_stmt    go to state 21
+    if_stmt          go to state 22
+    while_stmt       go to state 23
+    for_stmt         go to state 24
+    input_stmt       go to state 25
+    output_stmt      go to state 26
+    expression       go to state 27
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 87
+
+   18 while_stmt: WHILE LPAREN bool_expr RPAREN . statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    IF          shift, and go to state 10
+    WHILE       shift, and go to state 11
+    FOR         shift, and go to state 12
+    INPUT       shift, and go to state 13
+    OUTPUT      shift, and go to state 14
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+    LBRACE      shift, and go to state 18
+    SEMICOLON   shift, and go to state 19
+
+    statement        go to state 92
+    compound_stmt    go to state 21
+    if_stmt          go to state 22
+    while_stmt       go to state 23
+    for_stmt         go to state 24
+    input_stmt       go to state 25
+    output_stmt      go to state 26
+    expression       go to state 27
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 88
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON . bool_expr SEMICOLON expression RPAREN statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 40
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    bool_expr        go to state 93
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 89
+
+   20 input_stmt: INPUT LPAREN IDENTIFIER RPAREN . SEMICOLON
+
+    SEMICOLON  shift, and go to state 94
+
+
+state 90
+
+   21 output_stmt: OUTPUT LPAREN expression RPAREN . SEMICOLON
+
+    SEMICOLON  shift, and go to state 95
+
+
+state 91
+
+   16 if_stmt: IF LPAREN bool_expr RPAREN statement .
+   17        | IF LPAREN bool_expr RPAREN statement . ELSE statement
+
+    ELSE  shift, and go to state 96
+
+    $default  reduce using rule 16 (if_stmt)
+
+
+state 92
+
+   18 while_stmt: WHILE LPAREN bool_expr RPAREN statement .
+
+    $default  reduce using rule 18 (while_stmt)
+
+
+state 93
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON bool_expr . SEMICOLON expression RPAREN statement
+   24 bool_expr: bool_expr . OR bool_expr
+   25          | bool_expr . AND bool_expr
+
+    AND        shift, and go to state 48
+    OR         shift, and go to state 49
+    SEMICOLON  shift, and go to state 97
+
+
+state 94
+
+   20 input_stmt: INPUT LPAREN IDENTIFIER RPAREN SEMICOLON .
+
+    $default  reduce using rule 20 (input_stmt)
+
+
+state 95
+
+   21 output_stmt: OUTPUT LPAREN expression RPAREN SEMICOLON .
+
+    $default  reduce using rule 21 (output_stmt)
+
+
+state 96
+
+   17 if_stmt: IF LPAREN bool_expr RPAREN statement ELSE . statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    IF          shift, and go to state 10
+    WHILE       shift, and go to state 11
+    FOR         shift, and go to state 12
+    INPUT       shift, and go to state 13
+    OUTPUT      shift, and go to state 14
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+    LBRACE      shift, and go to state 18
+    SEMICOLON   shift, and go to state 19
+
+    statement        go to state 98
+    compound_stmt    go to state 21
+    if_stmt          go to state 22
+    while_stmt       go to state 23
+    for_stmt         go to state 24
+    input_stmt       go to state 25
+    output_stmt      go to state 26
+    expression       go to state 27
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 97
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON bool_expr SEMICOLON . expression RPAREN statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+
+    expression       go to state 99
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 98
+
+   17 if_stmt: IF LPAREN bool_expr RPAREN statement ELSE statement .
+
+    $default  reduce using rule 17 (if_stmt)
+
+
+state 99
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON bool_expr SEMICOLON expression . RPAREN statement
+
+    RPAREN  shift, and go to state 100
+
+
+state 100
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON bool_expr SEMICOLON expression RPAREN . statement
+
+    INTEGER     shift, and go to state 8
+    IDENTIFIER  shift, and go to state 9
+    IF          shift, and go to state 10
+    WHILE       shift, and go to state 11
+    FOR         shift, and go to state 12
+    INPUT       shift, and go to state 13
+    OUTPUT      shift, and go to state 14
+    NOT         shift, and go to state 15
+    MINUS       shift, and go to state 16
+    LPAREN      shift, and go to state 17
+    LBRACE      shift, and go to state 18
+    SEMICOLON   shift, and go to state 19
+
+    statement        go to state 101
+    compound_stmt    go to state 21
+    if_stmt          go to state 22
+    while_stmt       go to state 23
+    for_stmt         go to state 24
+    input_stmt       go to state 25
+    output_stmt      go to state 26
+    expression       go to state 27
+    bool_expr        go to state 28
+    comparison_expr  go to state 29
+    arithmetic_expr  go to state 30
+    term             go to state 31
+    factor           go to state 32
+
+
+state 101
+
+   19 for_stmt: FOR LPAREN expression SEMICOLON bool_expr SEMICOLON expression RPAREN statement .
+
+    $default  reduce using rule 19 (for_stmt)
