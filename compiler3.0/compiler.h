@@ -6,10 +6,8 @@
 #include <string.h>
 #include <stdbool.h>
 
-// 包含 global.h 以获取完整的 ASTNode 定义
+// 包含 global.h 以获取类型定义
 #include "global.h"
-
-// 注意：不再需要前置声明，因为 global.h 已经包含了完整的 ASTNode 定义
 
 // 声明外部全局变量
 extern int yylineno;
@@ -18,7 +16,7 @@ extern FILE* yyin;
 extern int error_count;
 extern ASTNode* program_node;
 
-// 其他前置声明
+// 前置声明
 typedef struct SymbolTable SymbolTable;
 typedef struct QuadList QuadList;
 

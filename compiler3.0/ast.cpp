@@ -164,37 +164,61 @@ void free_ast(ASTNode* node) {
 void print_ast(ASTNode* node, int level) {
     if (!node) return;
 
-    // 确保所有节点类型都正确处理
+    // 缩进
+    for (int i = 0; i < level; i++) printf("  ");
+
+    // 打印当前节点
     switch (node->type) {
-        case NODE_PROGRAM:
-            printf("PROGRAM\n");
-            // 确保打印了左右子节点
-            print_ast(node->left, level + 1);   // declarations
-            print_ast(node->right, level + 1);  // statement_list
-            break;
-            case NODE_DECL: printf("DECL %s\n", node->name); break;
-            case NODE_ASSIGN: printf("ASSIGN %s\n", node->name); break;
-            case NODE_IF: printf("IF\n"); break;
-            case NODE_WHILE: printf("WHILE\n"); break;
-            case NODE_FOR: printf("FOR\n"); break;
-            case NODE_INPUT: printf("INPUT %s\n", node->name); break;
-            case NODE_OUTPUT: printf("OUTPUT\n"); break;
-            case NODE_BINOP: printf("BINOP %s\n", node->op); break;
-            case NODE_UNOP: printf("UNOP %s\n", node->op); break;
-            case NODE_INT: printf("INT %d\n", node->int_value); break;
-            case NODE_ID: printf("ID %s\n", node->name); break;
-            case NODE_COMPOUND:
-                printf("COMPOUND\n");
-                // 需要打印left（当前语句）和next（下一个语句）
-                print_ast(node->left, level + 1);
-                print_ast(node->next, level + 1);
-                break;
+        case NODE_PROGRAM: printf("PROGRAM\n"); break;
+        case NODE_DECL: printf("DECL %s\n", node->name ? node->name : "(null)"); break;
+        case NODE_ASSIGN: printf("ASSIGN %s\n", node->name ? node->name : "(null)"); break;
+        case NODE_BINOP: printf("BINOP %s\n", node->op ? node->op : "(null)"); break;
+        case NODE_UNOP: printf("UNOP %s\n", node->op ? node->op : "(null)"); break;
+        case NODE_INT: printf("INT %d\n", node->int_value); break;
+        case NODE_ID: printf("ID %s\n", node->name ? node->name : "(null)"); break;
+        case NODE_IF: printf("IF\n"); break;
+        case NODE_WHILE: printf("WHILE\n"); break;
+        case NODE_FOR: printf("FOR\n"); break;
+        case NODE_INPUT: printf("INPUT %s\n", node->name ? node->name : "(null)"); break;
+        case NODE_OUTPUT: printf("OUTPUT\n"); break;
+        case NODE_COMPOUND: printf("COMPOUND\n"); break;
     }
 
-    print_ast(node->cond, level + 1);
-    print_ast(node->left, level + 1);
-    print_ast(node->right, level + 1);
-    print_ast(node->init, level + 1);
-    print_ast(node->step, level + 1);
-    print_ast(node->next, level + 1);
+    // 递归打印子节点 - 根据节点类型决定打印哪些子节点
+    switch (node->type) {
+        case NODE_PROGRAM:
+            print_ast(node->left, level + 1);   // declarations
+            print_ast(node->right, level + 1);  // statements
+            break;
+        case NODE_COMPOUND:
+            // 只打印left（当前语句），不打印next（避免重复）
+            print_ast(node->left, level + 1);
+            // 如果要打印链表，可以添加：
+            // if (node->next) {
+            //     for (int i = 0; i < level; i++) printf("  ");
+            //     printf("NEXT ->\n");
+            //     print_ast(node->next, level);
+            // }
+            break;
+        case NODE_ASSIGN:
+            print_ast(node->left, level + 1);   // 表达式
+            break;
+        case NODE_BINOP:
+            print_ast(node->left, level + 1);   // 左操作数
+            print_ast(node->right, level + 1);  // 右操作数
+            break;
+        case NODE_IF:
+            print_ast(node->cond, level + 1);   // 条件
+            print_ast(node->left, level + 1);   // if体
+            print_ast(node->right, level + 1);  // else体
+            break;
+        case NODE_WHILE:
+            print_ast(node->cond, level + 1);   // 条件
+            print_ast(node->left, level + 1);   // 循环体
+            break;
+        case NODE_OUTPUT:
+            print_ast(node->left, level + 1);   // 表达式
+            break;
+        // 添加其他节点类型的处理
+    }
 }

@@ -11,6 +11,21 @@ int error_count = 0;
 // 注意：其他变量(yyin, yylineno, yytext, program_node)在Flex/Bison生成的文件中定义
 // symbol_table, quad_list, temp_counter在各自的.cpp文件中定义
 
+// 添加辅助函数计算AST节点数
+int count_ast_nodes(ASTNode* node) {
+    if (!node) return 0;
+    int count = 1;
+    count += count_ast_nodes(node->left);
+    count += count_ast_nodes(node->right);
+    count += count_ast_nodes(node->cond);
+    count += count_ast_nodes(node->body);
+    count += count_ast_nodes(node->else_body);
+    count += count_ast_nodes(node->init);
+    count += count_ast_nodes(node->step);
+    count += count_ast_nodes(node->next);
+    return count;
+}
+
 int main(int argc, char** argv) {
     if (argc < 2) {
         std::cerr << "Usage: " << argv[0] << " <input_file>" << std::endl;
@@ -49,6 +64,7 @@ int main(int argc, char** argv) {
 
         // 打印AST
         if (program_node) {
+            //std::cout << "\nTotal AST nodes: " << count_ast_nodes(program_node) << std::endl;
             std::cout << "\nAbstract Syntax Tree:" << std::endl;
             print_ast(program_node, 0);
         }

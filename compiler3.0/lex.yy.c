@@ -436,7 +436,7 @@ char *yytext;
 #include "ast.h"
 #include "symbol.h"
 #include "quads.h"
-#include "compiler.tab.h"  // 这行必须在最后
+#include "compiler.tab.h"
 
 int line_num = 1;
 int column_num = 1;
@@ -593,7 +593,7 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 19 "compiler.l"
+#line 20 "compiler.l"
 
 
 #line 600 "lex.yy.c"
@@ -689,157 +689,157 @@ do_action:	/* This label is used only to access EOF actions. */
 	{ /* beginning of action switch */
 case 1:
 YY_RULE_SETUP
-#line 21 "compiler.l"
+#line 22 "compiler.l"
 { update_position(); }  /* 多行注释 */
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 22 "compiler.l"
+#line 23 "compiler.l"
 { update_position(); }  /* 单行注释 */
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 24 "compiler.l"
+#line 25 "compiler.l"
 { update_position(); return INT; }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 25 "compiler.l"
+#line 26 "compiler.l"
 { update_position(); return IF; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 26 "compiler.l"
+#line 27 "compiler.l"
 { update_position(); return ELSE; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 27 "compiler.l"
+#line 28 "compiler.l"
 { update_position(); return WHILE; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 28 "compiler.l"
+#line 29 "compiler.l"
 { update_position(); return FOR; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 29 "compiler.l"
+#line 30 "compiler.l"
 { update_position(); return INPUT; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 30 "compiler.l"
+#line 31 "compiler.l"
 { update_position(); return OUTPUT; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 32 "compiler.l"
+#line 33 "compiler.l"
 { update_position(); return ASSIGN; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 33 "compiler.l"
+#line 34 "compiler.l"
 { update_position(); return EQ; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 34 "compiler.l"
+#line 35 "compiler.l"
 { update_position(); return NEQ; }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 35 "compiler.l"
+#line 36 "compiler.l"
 { update_position(); return LT; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 36 "compiler.l"
+#line 37 "compiler.l"
 { update_position(); return LE; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 37 "compiler.l"
+#line 38 "compiler.l"
 { update_position(); return GT; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 38 "compiler.l"
+#line 39 "compiler.l"
 { update_position(); return GE; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 39 "compiler.l"
+#line 40 "compiler.l"
 { update_position(); return AND; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 40 "compiler.l"
+#line 41 "compiler.l"
 { update_position(); return OR; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 41 "compiler.l"
+#line 42 "compiler.l"
 { update_position(); return NOT; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 42 "compiler.l"
+#line 43 "compiler.l"
 { update_position(); return PLUS; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 43 "compiler.l"
+#line 44 "compiler.l"
 { update_position(); return MINUS; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 44 "compiler.l"
+#line 45 "compiler.l"
 { update_position(); return TIMES; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 45 "compiler.l"
+#line 46 "compiler.l"
 { update_position(); return DIVIDE; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 46 "compiler.l"
+#line 47 "compiler.l"
 { update_position(); return MOD; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 47 "compiler.l"
+#line 48 "compiler.l"
 { update_position(); return POWER; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 49 "compiler.l"
+#line 50 "compiler.l"
 { update_position(); return LPAREN; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 50 "compiler.l"
+#line 51 "compiler.l"
 { update_position(); return RPAREN; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 51 "compiler.l"
+#line 52 "compiler.l"
 { update_position(); return LBRACE; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 52 "compiler.l"
+#line 53 "compiler.l"
 { update_position(); return RBRACE; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 53 "compiler.l"
+#line 54 "compiler.l"
 { update_position(); return SEMICOLON; }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 55 "compiler.l"
+#line 56 "compiler.l"
 {
                                 update_position();
                                 yylval.int_val = atoi(yytext);
@@ -848,7 +848,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 61 "compiler.l"
+#line 62 "compiler.l"
 {
                                 update_position();
                                 yylval.str_val = strdup(yytext);
@@ -857,17 +857,17 @@ YY_RULE_SETUP
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 67 "compiler.l"
+#line 68 "compiler.l"
 { column_num += yyleng; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 68 "compiler.l"
+#line 69 "compiler.l"
 { line_num++; column_num = 1; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 70 "compiler.l"
+#line 71 "compiler.l"
 {
                                 printf("Error: Unexpected character '%c' at line %d, column %d\n",
                                        yytext[0], line_num, column_num);
@@ -876,7 +876,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 76 "compiler.l"
+#line 77 "compiler.l"
 ECHO;
 	YY_BREAK
 #line 883 "lex.yy.c"
@@ -1763,7 +1763,7 @@ int main()
 	return 0;
 	}
 #endif
-#line 76 "compiler.l"
+#line 77 "compiler.l"
 
 
 void update_position() {

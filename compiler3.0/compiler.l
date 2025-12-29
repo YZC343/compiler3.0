@@ -3,7 +3,7 @@
 #include "ast.h"
 #include "symbol.h"
 #include "quads.h"
-#include "compiler.tab.h"  // 这行必须在最后
+#include "compiler.tab.h"
 
 int line_num = 1;
 int column_num = 1;
@@ -16,6 +16,7 @@ void update_position();
 
 DIGIT    [0-9]
 ID       [a-zA-Z_][a-zA-Z0-9_]*
+
 %%
 
 "/*"([^*]|(\*+[^*/]))*\*+"/"   { update_position(); }  /* 多行注释 */

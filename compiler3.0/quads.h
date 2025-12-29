@@ -1,7 +1,8 @@
 #ifndef QUADS_H
 #define QUADS_H
 
-#include "types.h"
+// 修改这行：包含 global.h 而不是 types.h
+#include "global.h"
 
 #define MAX_QUADS 1000
 

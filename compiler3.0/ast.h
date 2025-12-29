@@ -1,7 +1,7 @@
 #ifndef AST_H
 #define AST_H
 
-#include "types.h"
+#include "global.h"
 
 // AST创建函数声明
 ASTNode* create_program_node(ASTNode* declarations, ASTNode* statements);

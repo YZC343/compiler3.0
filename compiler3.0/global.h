@@ -1,10 +1,32 @@
 #ifndef GLOBAL_H
 #define GLOBAL_H
 
-#include "types.h"
+// 数据类型定义
+typedef enum {
+    TYPE_INT,
+    TYPE_BOOL,
+    TYPE_VOID
+} DataType;
 
-// AST节点结构的完整定义
-struct ASTNode {
+// AST节点类型定义
+typedef enum {
+    NODE_PROGRAM,
+    NODE_DECL,
+    NODE_ASSIGN,
+    NODE_IF,
+    NODE_WHILE,
+    NODE_FOR,
+    NODE_INPUT,
+    NODE_OUTPUT,
+    NODE_BINOP,
+    NODE_UNOP,
+    NODE_INT,
+    NODE_ID,
+    NODE_COMPOUND
+} NodeType;
+
+// AST节点结构
+typedef struct ASTNode {
     NodeType type;
     DataType data_type;
     const char* name;
@@ -18,6 +40,6 @@ struct ASTNode {
     struct ASTNode* init;
     struct ASTNode* step;
     struct ASTNode* next;
-};
+} ASTNode;
 
 #endif

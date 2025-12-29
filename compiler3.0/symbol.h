@@ -1,7 +1,8 @@
 #ifndef SYMBOL_H
 #define SYMBOL_H
 
-#include "types.h"
+// 修改这行：包含 global.h 而不是 types.h
+#include "global.h"
 
 #define MAX_SYMBOLS 1000
 
