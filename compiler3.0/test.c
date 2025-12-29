@@ -1,12 +1,11 @@
-/* Test program */
+// 测试1：仅声明
 int x;
-int y;
 
+// 测试2：声明+赋值
+int x;
 x = 10;
-y = 20;
 
-if (x > y) {
-    output(x);
-} else {
-    output(y);
-}
+// 测试3：声明+赋值+输出
+int x;
+x = 10;
+output(x);

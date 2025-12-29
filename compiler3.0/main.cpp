@@ -35,6 +35,18 @@ int main(int argc, char** argv) {
     if (yyparse() == 0 && error_count == 0) {
         std::cout << "\nCompilation successful!" << std::endl;
 
+        // 添加调试
+        std::cout << "\nDebug AST structure:" << std::endl;
+        if (program_node) {
+            std::cout << "Root node type: " << program_node->type << std::endl;
+            if (program_node->left) {
+                std::cout << "Left child (declarations) exists" << std::endl;
+            }
+            if (program_node->right) {
+                std::cout << "Right child (statements) exists" << std::endl;
+            }
+        }
+
         // 打印AST
         if (program_node) {
             std::cout << "\nAbstract Syntax Tree:" << std::endl;
