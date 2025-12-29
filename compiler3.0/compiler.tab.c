@@ -82,6 +82,7 @@ extern int yyparse();
 extern FILE* yyin;
 extern char* yytext;
 extern int yylineno;
+extern int error_count;
 
 ASTNode* program_node = NULL;
 int error_count = 0;
@@ -93,7 +94,7 @@ void yyerror(const char* s) {
 
 
 /* Line 189 of yacc.c  */
-#line 97 "compiler.tab.c"
+#line 98 "compiler.tab.c"
 
 /* Enabling traces.  */
 #ifndef YYDEBUG
@@ -162,7 +163,7 @@ typedef union YYSTYPE
 {
 
 /* Line 214 of yacc.c  */
-#line 24 "compiler.y"
+#line 25 "compiler.y"
 
     int int_val;
     char* str_val;
@@ -171,7 +172,7 @@ typedef union YYSTYPE
 
 
 /* Line 214 of yacc.c  */
-#line 175 "compiler.tab.c"
+#line 176 "compiler.tab.c"
 } YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
@@ -183,7 +184,7 @@ typedef union YYSTYPE
 
 
 /* Line 264 of yacc.c  */
-#line 187 "compiler.tab.c"
+#line 188 "compiler.tab.c"
 
 #ifdef short
 # undef short
@@ -487,11 +488,11 @@ static const yytype_int8 yyrhs[] =
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint16 yyrline[] =
 {
-       0,    58,    58,    67,    72,    78,    86,    91,    97,   101,
-     105,   109,   113,   117,   121,   125,   132,   139,   143,   150,
-     157,   164,   171,   178,   185,   192,   196,   200,   204,   208,
-     215,   219,   223,   227,   231,   235,   239,   246,   251,   256,
-     263,   268,   273,   278,   283,   290,   294,   298,   303
+       0,    59,    59,    68,    73,    79,    87,    92,    98,   102,
+     106,   110,   114,   118,   122,   126,   133,   140,   144,   151,
+     158,   165,   172,   179,   186,   193,   197,   201,   205,   209,
+     216,   220,   224,   228,   232,   236,   240,   247,   252,   257,
+     264,   269,   274,   279,   284,   291,   295,   299,   304
 };
 #endif
 
@@ -1462,7 +1463,7 @@ yyreduce:
         case 2:
 
 /* Line 1455 of yacc.c  */
-#line 59 "compiler.y"
+#line 60 "compiler.y"
     {
         program_node = create_program_node((yyvsp[(1) - (2)].node), (yyvsp[(2) - (2)].node));
         (yyval.node) = program_node;
@@ -1473,7 +1474,7 @@ yyreduce:
   case 3:
 
 /* Line 1455 of yacc.c  */
-#line 68 "compiler.y"
+#line 69 "compiler.y"
     {
         (yyval.node) = create_compound_node((yyvsp[(2) - (2)].node), (yyvsp[(1) - (2)].node));
     ;}
@@ -1482,7 +1483,7 @@ yyreduce:
   case 4:
 
 /* Line 1455 of yacc.c  */
-#line 72 "compiler.y"
+#line 73 "compiler.y"
     {
         (yyval.node) = NULL;
     ;}
@@ -1491,7 +1492,7 @@ yyreduce:
   case 5:
 
 /* Line 1455 of yacc.c  */
-#line 79 "compiler.y"
+#line 80 "compiler.y"
     {
         (yyval.node) = create_decl_node((yyvsp[(2) - (3)].str_val), TYPE_INT);   // 使用$2，即标识符的名称
         add_symbol((yyvsp[(2) - (3)].str_val), TYPE_INT);
@@ -1501,7 +1502,7 @@ yyreduce:
   case 6:
 
 /* Line 1455 of yacc.c  */
-#line 87 "compiler.y"
+#line 88 "compiler.y"
     {
         (yyval.node) = create_compound_node((yyvsp[(2) - (2)].node), (yyvsp[(1) - (2)].node));
     ;}
@@ -1510,7 +1511,7 @@ yyreduce:
   case 7:
 
 /* Line 1455 of yacc.c  */
-#line 91 "compiler.y"
+#line 92 "compiler.y"
     {
         (yyval.node) = NULL;
     ;}
@@ -1519,7 +1520,7 @@ yyreduce:
   case 8:
 
 /* Line 1455 of yacc.c  */
-#line 98 "compiler.y"
+#line 99 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1528,7 +1529,7 @@ yyreduce:
   case 9:
 
 /* Line 1455 of yacc.c  */
-#line 102 "compiler.y"
+#line 103 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1537,7 +1538,7 @@ yyreduce:
   case 10:
 
 /* Line 1455 of yacc.c  */
-#line 106 "compiler.y"
+#line 107 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1546,7 +1547,7 @@ yyreduce:
   case 11:
 
 /* Line 1455 of yacc.c  */
-#line 110 "compiler.y"
+#line 111 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1555,7 +1556,7 @@ yyreduce:
   case 12:
 
 /* Line 1455 of yacc.c  */
-#line 114 "compiler.y"
+#line 115 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1564,7 +1565,7 @@ yyreduce:
   case 13:
 
 /* Line 1455 of yacc.c  */
-#line 118 "compiler.y"
+#line 119 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1573,7 +1574,7 @@ yyreduce:
   case 14:
 
 /* Line 1455 of yacc.c  */
-#line 122 "compiler.y"
+#line 123 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (2)].node);
     ;}
@@ -1582,7 +1583,7 @@ yyreduce:
   case 15:
 
 /* Line 1455 of yacc.c  */
-#line 126 "compiler.y"
+#line 127 "compiler.y"
     {
         (yyval.node) = NULL;
     ;}
@@ -1591,7 +1592,7 @@ yyreduce:
   case 16:
 
 /* Line 1455 of yacc.c  */
-#line 133 "compiler.y"
+#line 134 "compiler.y"
     {
         (yyval.node) = (yyvsp[(2) - (3)].node);
     ;}
@@ -1600,7 +1601,7 @@ yyreduce:
   case 17:
 
 /* Line 1455 of yacc.c  */
-#line 140 "compiler.y"
+#line 141 "compiler.y"
     {
         (yyval.node) = create_if_node((yyvsp[(3) - (5)].node), (yyvsp[(5) - (5)].node), NULL);
     ;}
@@ -1609,7 +1610,7 @@ yyreduce:
   case 18:
 
 /* Line 1455 of yacc.c  */
-#line 144 "compiler.y"
+#line 145 "compiler.y"
     {
         (yyval.node) = create_if_node((yyvsp[(3) - (7)].node), (yyvsp[(5) - (7)].node), (yyvsp[(7) - (7)].node));
     ;}
@@ -1618,7 +1619,7 @@ yyreduce:
   case 19:
 
 /* Line 1455 of yacc.c  */
-#line 151 "compiler.y"
+#line 152 "compiler.y"
     {
         (yyval.node) = create_while_node((yyvsp[(3) - (5)].node), (yyvsp[(5) - (5)].node));
     ;}
@@ -1627,7 +1628,7 @@ yyreduce:
   case 20:
 
 /* Line 1455 of yacc.c  */
-#line 158 "compiler.y"
+#line 159 "compiler.y"
     {
         (yyval.node) = create_for_node((yyvsp[(3) - (9)].node), (yyvsp[(5) - (9)].node), (yyvsp[(7) - (9)].node), (yyvsp[(9) - (9)].node));
     ;}
@@ -1636,7 +1637,7 @@ yyreduce:
   case 21:
 
 /* Line 1455 of yacc.c  */
-#line 165 "compiler.y"
+#line 166 "compiler.y"
     {
         (yyval.node) = create_input_node((yyvsp[(3) - (5)].str_val));
     ;}
@@ -1645,7 +1646,7 @@ yyreduce:
   case 22:
 
 /* Line 1455 of yacc.c  */
-#line 172 "compiler.y"
+#line 173 "compiler.y"
     {
         (yyval.node) = create_output_node((yyvsp[(3) - (5)].node));
     ;}
@@ -1654,7 +1655,7 @@ yyreduce:
   case 23:
 
 /* Line 1455 of yacc.c  */
-#line 179 "compiler.y"
+#line 180 "compiler.y"
     {
         (yyval.node) = create_assign_node((yyvsp[(1) - (3)].str_val), (yyvsp[(3) - (3)].node));
         // 简化的四元式生成
@@ -1666,7 +1667,7 @@ yyreduce:
   case 24:
 
 /* Line 1455 of yacc.c  */
-#line 186 "compiler.y"
+#line 187 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1675,7 +1676,7 @@ yyreduce:
   case 25:
 
 /* Line 1455 of yacc.c  */
-#line 193 "compiler.y"
+#line 194 "compiler.y"
     {
         (yyval.node) = create_binop_node("||", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1684,7 +1685,7 @@ yyreduce:
   case 26:
 
 /* Line 1455 of yacc.c  */
-#line 197 "compiler.y"
+#line 198 "compiler.y"
     {
         (yyval.node) = create_binop_node("&&", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1693,7 +1694,7 @@ yyreduce:
   case 27:
 
 /* Line 1455 of yacc.c  */
-#line 201 "compiler.y"
+#line 202 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1702,7 +1703,7 @@ yyreduce:
   case 28:
 
 /* Line 1455 of yacc.c  */
-#line 205 "compiler.y"
+#line 206 "compiler.y"
     {
         (yyval.node) = create_unop_node("!", (yyvsp[(2) - (2)].node));
     ;}
@@ -1711,7 +1712,7 @@ yyreduce:
   case 29:
 
 /* Line 1455 of yacc.c  */
-#line 209 "compiler.y"
+#line 210 "compiler.y"
     {
         (yyval.node) = (yyvsp[(2) - (3)].node);
     ;}
@@ -1720,7 +1721,7 @@ yyreduce:
   case 30:
 
 /* Line 1455 of yacc.c  */
-#line 216 "compiler.y"
+#line 217 "compiler.y"
     {
         (yyval.node) = create_binop_node("==", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1729,7 +1730,7 @@ yyreduce:
   case 31:
 
 /* Line 1455 of yacc.c  */
-#line 220 "compiler.y"
+#line 221 "compiler.y"
     {
         (yyval.node) = create_binop_node("!=", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1738,7 +1739,7 @@ yyreduce:
   case 32:
 
 /* Line 1455 of yacc.c  */
-#line 224 "compiler.y"
+#line 225 "compiler.y"
     {
         (yyval.node) = create_binop_node("<", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1747,7 +1748,7 @@ yyreduce:
   case 33:
 
 /* Line 1455 of yacc.c  */
-#line 228 "compiler.y"
+#line 229 "compiler.y"
     {
         (yyval.node) = create_binop_node("<=", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1756,7 +1757,7 @@ yyreduce:
   case 34:
 
 /* Line 1455 of yacc.c  */
-#line 232 "compiler.y"
+#line 233 "compiler.y"
     {
         (yyval.node) = create_binop_node(">", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1765,7 +1766,7 @@ yyreduce:
   case 35:
 
 /* Line 1455 of yacc.c  */
-#line 236 "compiler.y"
+#line 237 "compiler.y"
     {
         (yyval.node) = create_binop_node(">=", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
     ;}
@@ -1774,7 +1775,7 @@ yyreduce:
   case 36:
 
 /* Line 1455 of yacc.c  */
-#line 240 "compiler.y"
+#line 241 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1783,7 +1784,7 @@ yyreduce:
   case 37:
 
 /* Line 1455 of yacc.c  */
-#line 247 "compiler.y"
+#line 248 "compiler.y"
     {
         (yyval.node) = create_binop_node("+", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
         gen_quad("+", "t1", "t2", "t3");
@@ -1793,7 +1794,7 @@ yyreduce:
   case 38:
 
 /* Line 1455 of yacc.c  */
-#line 252 "compiler.y"
+#line 253 "compiler.y"
     {
         (yyval.node) = create_binop_node("-", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
         gen_quad("-", "t1", "t2", "t3");
@@ -1803,7 +1804,7 @@ yyreduce:
   case 39:
 
 /* Line 1455 of yacc.c  */
-#line 257 "compiler.y"
+#line 258 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1812,7 +1813,7 @@ yyreduce:
   case 40:
 
 /* Line 1455 of yacc.c  */
-#line 264 "compiler.y"
+#line 265 "compiler.y"
     {
         (yyval.node) = create_binop_node("*", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
         gen_quad("*", "t1", "t2", "t3");
@@ -1822,7 +1823,7 @@ yyreduce:
   case 41:
 
 /* Line 1455 of yacc.c  */
-#line 269 "compiler.y"
+#line 270 "compiler.y"
     {
         (yyval.node) = create_binop_node("/", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
         gen_quad("/", "t1", "t2", "t3");
@@ -1832,7 +1833,7 @@ yyreduce:
   case 42:
 
 /* Line 1455 of yacc.c  */
-#line 274 "compiler.y"
+#line 275 "compiler.y"
     {
         (yyval.node) = create_binop_node("%", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
         gen_quad("%", "t1", "t2", "t3");
@@ -1842,7 +1843,7 @@ yyreduce:
   case 43:
 
 /* Line 1455 of yacc.c  */
-#line 279 "compiler.y"
+#line 280 "compiler.y"
     {
         (yyval.node) = create_binop_node("^", (yyvsp[(1) - (3)].node), (yyvsp[(3) - (3)].node));
         gen_quad("^", "t1", "t2", "t3");
@@ -1852,7 +1853,7 @@ yyreduce:
   case 44:
 
 /* Line 1455 of yacc.c  */
-#line 284 "compiler.y"
+#line 285 "compiler.y"
     {
         (yyval.node) = (yyvsp[(1) - (1)].node);
     ;}
@@ -1861,7 +1862,7 @@ yyreduce:
   case 45:
 
 /* Line 1455 of yacc.c  */
-#line 291 "compiler.y"
+#line 292 "compiler.y"
     {
         (yyval.node) = create_int_node((yyvsp[(1) - (1)].int_val));
     ;}
@@ -1870,7 +1871,7 @@ yyreduce:
   case 46:
 
 /* Line 1455 of yacc.c  */
-#line 295 "compiler.y"
+#line 296 "compiler.y"
     {
         (yyval.node) = create_id_node((yyvsp[(1) - (1)].str_val));
     ;}
@@ -1879,7 +1880,7 @@ yyreduce:
   case 47:
 
 /* Line 1455 of yacc.c  */
-#line 299 "compiler.y"
+#line 300 "compiler.y"
     {
         (yyval.node) = create_unop_node("-", (yyvsp[(2) - (2)].node));
         gen_quad("uminus", "temp", "", "t1");
@@ -1889,7 +1890,7 @@ yyreduce:
   case 48:
 
 /* Line 1455 of yacc.c  */
-#line 304 "compiler.y"
+#line 305 "compiler.y"
     {
         (yyval.node) = (yyvsp[(2) - (3)].node);
     ;}
@@ -1898,7 +1899,7 @@ yyreduce:
 
 
 /* Line 1455 of yacc.c  */
-#line 1902 "compiler.tab.c"
+#line 1903 "compiler.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -2110,5 +2111,5 @@ yyreturn:
 
 
 /* Line 1675 of yacc.c  */
-#line 309 "compiler.y"
+#line 310 "compiler.y"
 

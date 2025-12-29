@@ -5,10 +5,12 @@
 #include <iostream>
 #include <fstream>
 
-// 全局变量定义
-int yylineno = 1;
-char* yytext = nullptr;
-FILE* yyin = nullptr;
+// 全局变量声明（在flex和bison生成的文件中定义）
+extern int yylineno;
+extern char* yytext;
+extern FILE* yyin;
+
+// 我们的全局变量定义
 int error_count = 0;
 
 // 符号表实例
@@ -52,6 +54,7 @@ void gen_quad(const char* op, const char* arg1, const char* arg2, const char* re
 
 // 修改add_symbol函数
 int add_symbol(const char* name, DataType type) {
+    // 如果符号表满了，返回-1
     if (symbol_table.count >= MAX_SYMBOLS) {
         std::cerr << "Error: Symbol table full" << std::endl;
         return -1;
@@ -63,14 +66,20 @@ int add_symbol(const char* name, DataType type) {
             symbol_table.symbols[i].scope == symbol_table.scope_level) {
             std::cerr << "Error: Symbol '" << name << "' already declared in current scope" << std::endl;
             return -1;
-        }
+            }
     }
 
     // 添加新符号
     Symbol* sym = &symbol_table.symbols[symbol_table.count];
     sym->name = copy_string(name);
     sym->type = type;
-    // ... 其他字段初始化
+    sym->scope = symbol_table.scope_level;
+    sym->initialized = 0;
+    sym->used = 0;
+    sym->address = symbol_table.count;  // 简单分配地址
+
+    symbol_table.count++;
+    return symbol_table.count - 1; // 返回符号的索引
 }
 
 // 修改lookup_symbol函数

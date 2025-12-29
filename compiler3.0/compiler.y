@@ -11,6 +11,7 @@ extern int yyparse();
 extern FILE* yyin;
 extern char* yytext;
 extern int yylineno;
+extern int error_count;
 
 ASTNode* program_node = NULL;
 int error_count = 0;
